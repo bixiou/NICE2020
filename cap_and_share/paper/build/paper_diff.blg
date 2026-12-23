@@ -5,45 +5,46 @@ The style file: plainnaturl_clean.bst
 Database file #1: price_rights.bib
 Warning--empty journal in banerjee_grand_2025
 Warning--empty journal in fabre_public_2025
-You've used 30 entries,
+Warning--empty journal in fleurbaey_when_2025
+You've used 32 entries,
             2497 wiz_defined-function locations,
-            816 strings with 12829 characters,
-and the built_in function-call counts, 11929 in all, are:
-= -- 1072
-> -- 834
+            831 strings with 13543 characters,
+and the built_in function-call counts, 13300 in all, are:
+= -- 1178
+> -- 993
 < -- 17
-+ -- 285
-- -- 255
-* -- 913
-:= -- 2057
-add.period$ -- 120
-call.type$ -- 30
-change.case$ -- 175
-chr.to.int$ -- 30
-cite$ -- 62
-duplicate$ -- 515
-empty$ -- 797
-format.name$ -- 297
-if$ -- 2404
++ -- 338
+- -- 306
+* -- 1049
+:= -- 2295
+add.period$ -- 128
+call.type$ -- 32
+change.case$ -- 198
+chr.to.int$ -- 32
+cite$ -- 67
+duplicate$ -- 551
+empty$ -- 851
+format.name$ -- 350
+if$ -- 2668
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 27
-newline$ -- 188
-num.names$ -- 121
-pop$ -- 282
+missing$ -- 29
+newline$ -- 200
+num.names$ -- 129
+pop$ -- 324
 preamble$ -- 1
-purify$ -- 145
+purify$ -- 166
 quote$ -- 0
-skip$ -- 374
+skip$ -- 409
 stack$ -- 0
-substring$ -- 60
-swap$ -- 26
+substring$ -- 64
+swap$ -- 27
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 320
-warning$ -- 2
-while$ -- 90
+type$ -- 342
+warning$ -- 3
+while$ -- 96
 width$ -- 0
-write$ -- 428
-(There were 2 warnings)
+write$ -- 455
+(There were 3 warnings)
