@@ -25,7 +25,7 @@ BACK_MATTER = r"""\section*{Acknowledgements}
 We thank Marie Young-Brun and her co-authors for sharing the NICE model and for their advice.
 
 \section*{Funding}
-This work was supported by the Agence Nationale de la Recherche [grant number ANR-24-CE03-7110]. The funding source had no role in the study design; in the collection, analysis and interpretation of data; in the writing of the report; or in the decision to submit the article for publication.
+This work was supported by the Agence Nationale de la Recherche [grant number ANR-24-CE03-7110]. The funding source had no role in the study.
 
 """
 
@@ -160,6 +160,27 @@ def highlights():
         d.add_paragraph(h, style="List Bullet")
     d.save(HERE / "highlights.docx")
 
+def title_page_docx():
+    """Same content as source/title_page.tex: the submission site refuses a PDF title page."""
+    import docx
+    from docx.shared import Pt
+    d = docx.Document(); d.core_properties.author = ""
+    d.styles["Normal"].font.name = "Times New Roman"; d.styles["Normal"].font.size = Pt(12)
+    def par(*runs, size=12):                      # runs: text, or (text,) for superscript
+        p = d.add_paragraph(); p.alignment = 1
+        for r in runs:
+            x = p.add_run(r if isinstance(r, str) else r[0]); x.font.size = Pt(size)
+            x.font.superscript = not isinstance(r, str)
+    par("International Transfers or Differentiated Carbon Prices?", size=18)
+    par("Adrien Fabre", ("a,b,*",), "    Constance Gorge", ("b",), size=14)
+    par(("a",), "Centre National de la Recherche Scientifique (CNRS), 3 rue Michel-Ange, 75016 Paris, France")
+    par(("b",), "Centre International de Recherche sur l'Environnement et le Développement (CIRED), "
+        "45 bis avenue de la Belle Gabrielle, 94736 Nogent-sur-Marne, France")
+    par(("*",), "Corresponding author: adrien.fabre@cnrs.fr")
+    for head, text in re.findall(r"\\section\*\{(.+?)\}\n(.+)", BACK_MATTER):
+        par(""); d.add_paragraph().add_run(head).bold = True; d.add_paragraph(text)
+    d.save(HERE / "title_page.docx")
+
 def front_matter(name):
     d = BUILD / name; d.mkdir()
     shutil.copy(HERE / "source" / f"{name}.tex", d)
@@ -170,6 +191,7 @@ if __name__ == "__main__":
     if BUILD.exists(): shutil.rmtree(BUILD)
     BUILD.mkdir(parents=True)
     highlights()
+    title_page_docx()
     with ThreadPoolExecutor() as pool:            # independent compilations, in separate folders
         jobs = [pool.submit(manuscript)] + [pool.submit(front_matter, n) for n in ("title_page", "cover_letter")]
         for j in jobs: j.result()
