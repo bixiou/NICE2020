@@ -67,8 +67,8 @@ def inline_iffileexists(s):
         s = s[:i] + re.sub(r"^%\n", "", yes) + s[j:]
     return s
 
-def manuscript_source():
-    s = strip_comments((PAPER / "paper.tex").read_text(encoding="utf-8"))
+def manuscript_source(name="paper.tex"):
+    s = strip_comments((PAPER / name).read_text(encoding="utf-8"))
     a, b = s.index(r"\providecommand*{\version}"), s.index(r"\usepackage[utf8]{inputenc}")
     s = s[:a] + s[b:]                                              # version switch
     s = re.sub(r"\\iftitlepage\b.*?\\fi\b\n?", "", s, flags=re.S)
