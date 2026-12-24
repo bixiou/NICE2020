@@ -2,7 +2,7 @@
 Run: python make_submission.py   (needs latexmk)
 Follows the journal's Instructions for Authors: a manuscript with author details and an otherwise
 identical anonymised one; abstract, then key policy insights, then keywords; statements before the
-references; tables and figures on individual pages at the end; appendices as a separate
+references; tables and figures in the text, where they are cited; appendices as a separate
 supplemental file; only cited works in the .bib. The parsing is that of ../submission_EE."""
 import importlib.util, re, shutil, zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -16,11 +16,11 @@ ee = importlib.util.module_from_spec(spec); spec.loader.exec_module(ee)
 ee.BUILD = BUILD
 
 INSIGHTS = [
-    r"Differentiated carbon prices are not an alternative to international transfers: they are themselves equivalent to transfers, only implicit.",
-    r"Any schedule of national carbon prices can be replaced by a uniform price with tradable emission rights that leaves every country at least as well off.",
-    r"For three recent proposals with revenues kept at home, this would cut the coalition's emissions by 4--5\%, or raise every member's consumption by about 0.05\%.",
-    r"No non-negative carbon price can give low emitters such as Nigeria as much as equal per capita emission rights would.",
-    r"Negotiators can use our formula to convert price concessions into emission rights, and vice versa.",
+    r"Any differentiation of national carbon prices can be replaced by a uniform price with tradable emission rights that leaves every country at least as well off.",
+    r"For three recent differentiation proposals, this Pareto improvement could cut the coalition's emissions by 4--5\%.",
+    r"Differentiation loses about half a dollar of consumption per dollar of implicit transfer.",
+    r"No non-negative carbon price can give low emitters as much as equal per capita emission rights would.",
+    r"We derive the formula to convert price concessions into emission rights, and vice versa.",
 ]
 
 AUTHORS = ee.AUTHORS.replace(r"\\[2pt]" + "\n" + r"\textsuperscript{*}",
@@ -87,13 +87,10 @@ def main_text(main, anonymous):
     ai = re.search(r"During the preparation of this work.*", MAIN_RAW)[0]
     back = DISCLOSURE + "\\section*{Declaration of generative AI use}\n" + ai + "\n\n" + data
     if not anonymous: back = CONTRIBUTIONS + ACKNOWLEDGEMENTS + FUNDING + back
-    floats = []
-    main = re.sub(r"\\begin\{(figure|table)\}.*?\\end\{\1\}\n?", lambda m: floats.append(m[0]) or "", main, flags=re.S)
-    main = re.sub(r"\\FloatBarrier[^\n]*\n", "", main)
-    floats = [re.sub(r"^(\\begin\{\w+\})\[[^\]]*\]", r"\1[p]", f) for f in sorted(floats, key=lambda f: f.startswith(r"\begin{figure}"))]
-    assert len(floats) == 3
-    return main + back + "\\singlespacing\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\n\\nolinenumbers\n" + \
-        "".join("\\clearpage\n" + f for f in floats)
+    # tables and figures stay where they are cited ("can be placed within the text")
+    main, n = re.subn(r"\\begin\{(figure|table)\}(\[[^\]]*\])?", r"\\begin{\1}[!htbp]", main)
+    assert n == 3
+    return main + back + "\\singlespacing\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n"
 
 def labels(pre, main, app):
     """Numbers of all labels, from a compilation of the paper in one piece."""
